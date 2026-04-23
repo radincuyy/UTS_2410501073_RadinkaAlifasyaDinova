@@ -1,4 +1,4 @@
-Resep Makanan Nusantara
+## Resep Makanan Nusantara
 
 Aplikasi web fullstack untuk mengelola koleksi resep masakan tradisional Indonesia.  
 Dibangun dengan **Vue.js 3** (frontend) dan **Express.js** (backend) dengan database **MySQL**.
