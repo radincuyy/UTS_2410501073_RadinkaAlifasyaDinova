@@ -1,0 +1,283 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+
+  /* Light mode colors (default) */
+  --color-bg: oklch(98.5% 0.005 80);
+  --color-bg-s: oklch(95% 0.008 80);
+  --color-bg-el: oklch(92% 0.01 80);
+  --color-tx: oklch(20% 0.015 60);
+  --color-tx-2: oklch(42% 0.012 60);
+  --color-tx-3: oklch(58% 0.01 60);
+  --color-bd: oklch(88% 0.01 75);
+  --color-ac: oklch(52% 0.16 30);
+  --color-ac-h: oklch(45% 0.17 30);
+  --color-ac-sub: oklch(93% 0.035 30);
+  --color-ok: oklch(48% 0.14 155);
+  --color-err: oklch(52% 0.17 25);
+  --color-warn: oklch(62% 0.14 75);
+
+  /* Animations */
+  --animate-fade-up: fade-up 0.4s cubic-bezier(0.25, 1, 0.5, 1) both;
+  --animate-slide-down: slide-down 0.3s cubic-bezier(0.25, 1, 0.5, 1) both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes slide-down {
+    from {
+      opacity: 0;
+      transform: translateY(-100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* ─── Dark Mode Overrides ─── */
+[data-theme="dark"] {
+  --color-bg: oklch(14% 0.01 60);
+  --color-bg-s: oklch(19% 0.012 60);
+  --color-bg-el: oklch(23% 0.012 60);
+  --color-tx: oklch(91% 0.006 80);
+  --color-tx-2: oklch(68% 0.008 70);
+  --color-tx-3: oklch(50% 0.008 60);
+  --color-bd: oklch(24% 0.012 60);
+  --color-ac: oklch(62% 0.14 35);
+  --color-ac-h: oklch(68% 0.14 35);
+  --color-ac-sub: oklch(22% 0.04 35);
+  --color-ok: oklch(58% 0.14 155);
+  --color-err: oklch(60% 0.16 25);
+  --color-warn: oklch(68% 0.13 75);
+}
+
+/* ─── Base Styles ─── */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-bg);
+    color: var(--color-tx);
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    font-kerning: normal;
+    transition:
+      background 0.3s ease,
+      color 0.3s ease;
+  }
+
+  #app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  ::selection {
+    background: var(--color-ac-sub);
+    color: var(--color-ac);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-bd);
+    border-radius: 3px;
+  }
+}
+
+/* ─── Reusable Component Classes ─── */
+@layer components {
+  /* Layout */
+  .page-container {
+    @apply flex-1 py-8;
+  }
+  .page-inner {
+    @apply max-w-3xl mx-auto px-5;
+  }
+  .page-title {
+    @apply text-2xl font-bold tracking-tight mb-1 text-tx;
+  }
+  .page-subtitle {
+    @apply text-sm text-tx-3;
+  }
+
+  /* Form Elements */
+  .form-label {
+    @apply block text-xs font-semibold uppercase tracking-wider mb-1.5 text-tx-3;
+  }
+  .form-input {
+    @apply w-full px-3 py-2 rounded-md text-sm outline-none transition-colors
+           bg-bg-s border border-bd text-tx focus:border-ac;
+  }
+  .form-textarea {
+    @apply w-full px-3 py-2 rounded-md text-sm outline-none transition-colors resize-y
+           bg-bg-s border border-bd text-tx focus:border-ac;
+    min-height: 4rem;
+  }
+  .form-select {
+    @apply w-full px-3 py-2 pr-8 rounded-md text-sm outline-none transition-colors
+           bg-bg-s border border-bd text-tx focus:border-ac;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' fill='%23888' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+  }
+  .form-error {
+    @apply text-xs mt-1 text-err;
+  }
+  .form-group {
+    @apply mb-4;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply px-4 py-2 rounded-md text-sm font-semibold text-white border-none transition-colors
+           bg-ac hover:bg-ac-h disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply px-4 py-2 rounded-md text-sm font-medium transition-colors
+           text-tx-2 bg-bg-s border border-bd hover:text-tx hover:bg-bg-el;
+  }
+  .btn-ghost {
+    @apply px-3 py-2 text-sm bg-transparent border-none transition-colors
+           text-ac hover:underline;
+  }
+  .btn-icon {
+    @apply flex items-center justify-center rounded-md text-sm bg-transparent border-none transition-colors
+           text-tx-3 hover:text-tx hover:bg-bg-s;
+  }
+
+  /* Navbar */
+  .nav-link {
+    @apply px-3 py-1.5 rounded-md text-sm font-medium no-underline transition-colors
+           text-tx-2 hover:text-tx hover:bg-bg-s;
+  }
+  .nav-link-accent {
+    @apply px-3 py-1.5 rounded-md text-sm font-semibold no-underline transition-colors
+           text-ac hover:bg-ac-sub;
+  }
+
+  /* Meta / Tags */
+  .meta-row {
+    @apply flex items-center gap-3 flex-wrap text-xs text-tx-3;
+  }
+  .meta-accent {
+    @apply font-medium text-ac;
+  }
+
+  /* Spinner */
+  .spinner {
+    @apply w-6 h-6 rounded-full animate-spin border-2 border-bd;
+    border-top-color: var(--color-ac);
+  }
+
+  /* Empty state */
+  .empty-state {
+    @apply text-center py-16 text-sm text-tx-3;
+  }
+
+  /* Accordion */
+  .acc-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .acc-body.open {
+    grid-template-rows: 1fr;
+  }
+  .acc-body > div {
+    overflow: hidden;
+  }
+  .acc-chevron {
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .acc-chevron.open {
+    transform: rotate(180deg);
+  }
+
+  /* Modal */
+  .modal-bg {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.15s ease,
+      visibility 0.15s ease;
+  }
+  .modal-bg.open {
+    opacity: 1;
+    visibility: visible;
+  }
+  .modal-box {
+    transform: translateY(12px);
+    opacity: 0;
+    transition:
+      transform 0.2s cubic-bezier(0.25, 1, 0.5, 1),
+      opacity 0.15s ease;
+  }
+  .modal-bg.open .modal-box {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Page transitions */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.15s ease;
+}
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
